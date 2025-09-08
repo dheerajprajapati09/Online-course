@@ -1,5 +1,6 @@
 spring:
   application:
+<<<<<<< HEAD
     name: online-service
 
   datasource:
@@ -25,3 +26,14 @@ logging:
   level:
     org.springframework.security: DEBUG
 
+=======
+    name: EurekaServer-food-delivery
+
+server:
+  port: 8761
+
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+>>>>>>> c905833851be81adc23a670cfc7dcffe08b63051
