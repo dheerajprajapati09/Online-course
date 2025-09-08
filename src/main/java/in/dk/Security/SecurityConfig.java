@@ -11,10 +11,11 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .csrf().disable()
-            .authorizeHttpRequests()
-                .requestMatchers("/courses/**").permitAll()  
-                .anyRequest().authenticated();            
+            .csrf(csrf -> csrf.disable())  
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/courses/**").permitAll()
+                .anyRequest().authenticated()
+            );
         return http.build();
     }
 }
